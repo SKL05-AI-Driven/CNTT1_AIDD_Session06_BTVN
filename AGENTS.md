@@ -13,3 +13,4 @@ Khi sửa giao diện, đối chiếu [Phòng họp](docs/design/rooms.png) và 
 9. Tên phòng, sức chứa, tiêu đề lịch và khung giờ lấy từ API; không thêm dữ liệu ví dụ chỉ xuất hiện trên ảnh thiết kế.
 10. Màn Phòng họp không có chức năng thêm, sửa, xóa phòng.
 11. Giữ màn Đặt phòng riêng và truy cập được từ điều hướng. Nút “Đặt phòng này” mở màn đó với đúng phòng và ngày đang xem.
+12. Tải lại màn Phòng họp trong cùng thẻ trình duyệt phải giữ ngày hợp lệ đã chọn và hiện đúng giờ đã đặt của ngày đó.

@@ -12,9 +12,32 @@ const pages = {
   '/lich-cua-toi': 'Lịch của tôi',
 };
 
+const roomDateKey = 'meeting-room:room-date';
+
+function initialRoomDate() {
+  try {
+    const stored = sessionStorage.getItem(roomDateKey);
+    if (stored && parseDate(formatDate(stored))) return formatDate(stored);
+  } catch {
+    // Nếu trình duyệt chặn lưu trữ, vẫn cho xem phòng theo ngày hôm nay.
+  }
+  return formatDate(today());
+}
+
 function App() {
   const [hash, setHash] = useState(window.location.hash);
-  const [roomDate, setRoomDate] = useState(() => formatDate(today()));
+  const [roomDate, setRoomDate] = useState(initialRoomDate);
+
+  function changeRoomDate(value) {
+    setRoomDate(value);
+    const date = parseDate(value);
+    if (!date) return;
+    try {
+      sessionStorage.setItem(roomDateKey, date);
+    } catch {
+      // Ngày vẫn đổi được trong giao diện nếu không thể lưu qua lần tải lại.
+    }
+  }
 
   useEffect(() => {
     const onHashChange = () => setHash(window.location.hash);
@@ -42,7 +65,7 @@ function App() {
       </header>
       <main>
         {page === '/dat-phong' && <BookingForm key={hash} roomId={params.get('roomId') ?? ''} date={bookingDate} />}
-        {page === '/phong-hop' && <Rooms dateText={roomDate} onDateChange={setRoomDate} />}
+        {page === '/phong-hop' && <Rooms dateText={roomDate} onDateChange={changeRoomDate} />}
         {page === '/lich-cua-toi' && <MyBookings />}
       </main>
     </>
